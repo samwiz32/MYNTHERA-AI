@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b18">
+<title>MYNTHERA AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #090b18;
+  color: white;
+  min-height: 100vh;
+}
+
+header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #252941;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: #a78bfa;
+}
+
+.profile {
+  background: #20233b;
+  padding: 10px;
+  border-radius: 50%;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 22px;
+}
+
+h1 {
+  font-size: 29px;
+  margin: 22px 0 10px;
+}
+
+.subtitle {
+  color: #a3a7bd;
+  margin-bottom: 25px;
+}
+
+.section-title {
+  margin: 25px 0 15px;
+}
+
+.characters {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.character {
+  background: #171a2e;
+  padding: 17px;
+  border: 1px solid #292d49;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.character:hover {
+  border-color: #a78bfa;
+  transform: translateY(-3px);
+}
+
+.avatar {
+  font-size: 35px;
+  margin-bottom: 10px;
+}
+
+.character p {
+  color: #a3a7bd;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.chat {
+  background: #171a2e;
+  border-radius: 18px;
+  margin-top: 25px;
+  border: 1px solid #292d49;
+  overflow: hidden;
+}
+
+.chat-header {
+  padding: 16px;
+  border-bottom: 1px solid #292d49;
+}
+
+#messages {
+  height: 300px;
+  overflow-y: auto;
+  padding: 15px;
+}
+
+.message {
+  padding: 12px;
+  border-radius: 12px;
+  margin: 10px 0;
+  max-width: 85%;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.user {
+  background: #6445c7;
+  margin-left: auto;
+}
+
+.ai {
+  background: #292d49;
+  margin-right: auto;
+}
+
+.input-area {
+  display: flex;
+  padding: 12px;
+  gap: 8px;
+  border-top: 1px solid #292d49;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: none;
+  outline: none;
+  border-radius: 10px;
+  background: #252941;
+  color: white;
+}
+
+button {
+  background: #8b5cf6;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.note {
+  color: #858ba6;
+  font-size: 12px;
+  padding: 12px;
+}
+
+@media(max-width: 400px) {
+  .characters {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦ MYNTHERA AI</div>
+  <div class="profile">👤</div>
+</header>
+
+<main class="container">
+
+  <h1>Meet your AI universe.</h1>
+  <p class="subtitle">
+    Your imagination. Your conversations. Your AI.
+  </p>
+
+  <h3 class="section-title">Discover AI Characters</h3>
+
+  <div class="characters">
+
+    <div class="character" onclick="selectCharacter('Nova')">
+      <div class="avatar">🌌</div>
+      <h3>Nova</h3>
+      <p>Your friendly everyday companion.</p>
+    </div>
+
+    <div class="character" onclick="selectCharacter('Alex')">
+      <div class="avatar">😎</div>
+      <h3>Alex</h3>
+      <p>Your funny and confident friend.</p>
+    </div>
+
+    <div class="character" onclick="selectCharacter('Luna')">
+      <div class="avatar">🌙</div>
+      <h3>Luna</h3>
+      <p>Your creative storytelling partner.</p>
+    </div>
+
+    <div class="character" onclick="selectCharacter('Atlas')">
+      <div class="avatar">🧠</div>
+      <h3>Atlas</h3>
+      <p>Your intelligent learning companion.</p>
+    </div>
+
+  </div>
+
+  <div class="chat">
+
+    <div class="chat-header">
+      <strong id="characterName">MYNTHERA Assistant</strong>
+      <p class="note">Your AI conversation starts here.</p>
+    </div>
+
+    <div id="messages">
+      <div class="message ai">
+        Hello! 👋 Welcome to MYNTHERA AI.
+        Select a character and let's talk!
+      </div>
+    </div>
+
+    <div class="input-area">
+      <input
+        id="userInput"
+        type="text"
+        placeholder="Tell your AI anything..."
+      >
+      <button id="sendButton" onclick="sendMessage()">Send</button>
+    </div>
+
+    <p class="note" id="status">
+      Demo mode: Connect the AI brain to enable real AI replies.
+    </p>
+
+  </div>
+
+</main>
+
+<script>
+let selectedCharacter = "MYNTHERA Assistant";
+
+const messages = document.getElementById("messages");
+const input = document.getElementById("userInput");
+const sendButton = document.getElementById("sendButton");
+const statusText = document.getElementById("status");
+
+function selectCharacter(name) {
+  selectedCharacter = name;
+  document.getElementById("characterName").textContent = name;
+
+  messages.innerHTML = `
+    <div class="message ai">
+      Hello! I'm ${name}. 😊
+      What would you like to talk about?
+    </div>
+  `;
+}
+
+function addMessage(text, type) {
+  const message = document.createElement("div");
+  message.className = "message " + type;
+  message.textContent = text;
+  messages.appendChild(message);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+
+async function sendMessage() {
+  const text = input.value.trim();
+
+  if (!text || sendButton.disabled) return;
+
+  addMessage(text, "user");
+  input.value = "";
+  sendButton.disabled = true;
+  statusText.textContent = "MYNTHERA is thinking...";
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: text,
+        character: selectedCharacter
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "AI request failed");
+    }
+
+    addMessage(data.reply, "ai");
+    statusText.textContent = "Connected to MYNTHERA AI";
+
+  } catch (error) {
+    addMessage(
+      "Sorry! I couldn't connect to my AI brain. Please try again.",
+      "ai"
+    );
+
+    statusText.textContent = "Connection failed. Try again later.";
+  } finally {
+    sendButton.disabled = false;
+  }
+}
+
+  
+
+
+input.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") sendMessage();
+});
+</script>
+
+</body>
+</html>

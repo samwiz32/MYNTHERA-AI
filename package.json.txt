@@ -1,0 +1,15 @@
+
+{
+  "name": "mynthera-ai",
+  "version": "1.0.0",
+  "description": "MYNTHERA AI Chat Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "express": "^5.1.0"
+  }
+}
+
