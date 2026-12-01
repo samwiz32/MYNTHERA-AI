@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MYNTHERA AI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b1020;
+      color: white;
+    }
+
+    header {
+      padding: 20px;
+      text-align: center;
+      background: #151d35;
+      color: #55d6ff;
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    #chat {
+      height: 70vh;
+      overflow-y: auto;
+      padding: 15px;
+    }
+
+    .message {
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 12px;
+      max-width: 85%;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .user {
+      background: #176b87;
+      margin-left: auto;
+    }
+
+    .ai {
+      background: #202b46;
+      margin-right: auto;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: #151d35;
+    }
+
+    input {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      background: #00bfff;
+      color: #07111f;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<header>MYNTHERA AI</header>
+
+<div id="chat">
+  <div class="message ai">
+    Hello! Welcome to MYNTHERA AI.
+    I'm your personal AI assistant. How can I help you today?
+  </div>
+</div>
+
+<div class="input-area">
+  <input id="message" placeholder="Talk to MYNTHERA AI...">
+  <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+async function sendMessage() {
+  const input = document.getElementById("message");
+  const chat = document.getElementById("chat");
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "message user";
+  userMessage.textContent = message;
+  chat.appendChild(userMessage);
+
+  input.value = "";
+
+  const loading = document.createElement("div");
+  loading.className = "message ai";
+  loading.textContent = "MYNTHERA AI is thinking...";
+  chat.appendChild(loading);
+
+  chat.scrollTop = chat.scrollHeight;
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message })
+    });
+
+    const data = await response.json();
+
+    loading.textContent =
+      data.reply || data.response || "I couldn't generate a response.";
+  } catch (error) {
+    loading.textContent =
+      "Connection error. Please try again.";
+  }
+
+  chat.scrollTop = chat.scrollHeight;
+}
+
+document.getElementById("message").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") sendMessage();
+});
+</script>
+
+</body>
+  </html>
+  
