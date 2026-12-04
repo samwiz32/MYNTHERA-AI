@@ -15,17 +15,20 @@ app.post("/api/chat", async (req, res) => {
   try {
     const { message, character } = req.body;
 
-    if (typeof message !== "string" ||
-        !message.trim() ||
-        message.length > 4000) {
+    if (
+      typeof message !== "string" ||
+      !message.trim() ||
+      message.length > 4000
+    ) {
       return res.status(400).json({
         error: "Please enter a valid message."
       });
     }
 
-    const name = typeof character === "string"
-      ? character.slice(0, 40)
-      : "MYNTHERA Assistant";
+    const name =
+      typeof character === "string"
+        ? character.slice(0, 40)
+        : "MYNTHERA Assistant";
 
     const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
@@ -52,5 +55,6 @@ ${message.trim()}`
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
-  console.log("MYNTHERA AI server is running!");
+  console.log(`MYNTHERA AI running on port ${PORT}`);
 });
+      
