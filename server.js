@@ -31,7 +31,7 @@ app.post("/api/chat", async (req, res) => {
         : "MYNTHERA Assistant";
 
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash-lite",
       contents: `You are ${name}, an AI companion in MYNTHERA AI.
 Be friendly, intelligent and natural.
 Respond helpfully to this message:
