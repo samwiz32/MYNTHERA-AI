@@ -44,6 +44,7 @@ button{cursor:pointer}
 <h3>MYNTHERA</h3>
 <button onclick="newChat()">＋ New Chat</button>
 <button onclick="showCharacters()">🤖 AI Characters</button>
+<button onclick="switchCharacter()">🔄 Switch Character</button>
 <button onclick="showHistory()">💬 Chat History</button>
 <button onclick="showProfile()">👤 My Profile</button>
 </aside>
@@ -114,11 +115,16 @@ chat.scrollTop=chat.scrollHeight;
 
 function newChat(){
 chat.innerHTML="";
-addMessage("Hello again! What would you like to talk about?","ai");
+
+if(activeCharacter){
+    addMessage("Hello! I'm " + activeCharacter.name + ". Let's chat!","ai");
+}else{
+    addMessage("Hello again! What would you like to talk about?","ai");
+}
 }
 
-let characters = [];
-let activeCharacter = null;
+let characters = JSON.parse(localStorage.getItem("myntheraCharacters") || "[]");
+let activeCharacter = JSON.parse(localStorage.getItem("myntheraActiveCharacter") || "null");
 
 function showCharacters(){
     const name = prompt("Enter your character's name:");
@@ -131,10 +137,38 @@ function showCharacters(){
         name: name.trim(),
         personality: personality.trim()
     };
+function switchCharacter(){
+    if(characters.length === 0){
+        alert("You haven't created any characters yet!");
+        return;
+    }
 
+    const choices = characters.map((character, index) =>
+        (index + 1) + ". " + character.name
+    ).join("\n");
+
+    const choice = prompt("Choose your character:\n" + choices);
+
+    const index = Number(choice) - 1;
+
+    if(!Number.isInteger(index) || index < 0 || index >= characters.length){
+        alert("Invalid selection.");
+        return;
+    }
+
+    activeCharacter = characters[index];
+
+    localStorage.setItem(
+        "myntheraActiveCharacter",
+        JSON.stringify(activeCharacter)
+    );
+
+    alert("You are now chatting with " + activeCharacter.name + "!");
+}
     characters.push(newCharacter);
     activeCharacter = newCharacter;
-
+localStorage.setItem("myntheraCharacters", JSON.stringify(characters));
+localStorage.setItem("myntheraActiveCharacter", JSON.stringify(activeCharacter));
     alert("Your character " + name + " has been created!");
 }
 function showHistory(){
