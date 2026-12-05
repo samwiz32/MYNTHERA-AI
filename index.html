@@ -102,7 +102,7 @@ character: activeCharacter
 ? `${activeCharacter.name}. Personality: ${activeCharacter.personality}`
 : "MYNTHERA Assistant"
 })
-
+  });
 const data=await response.json();
 if(!response.ok)throw new Error(data.error||"Chat failed");
 loading.textContent=data.reply||"I couldn't generate a response.";
@@ -119,43 +119,24 @@ addMessage("Hello again! What would you like to talk about?","ai");
 
 let characters = [];
 let activeCharacter = null;
-function showCharacters(){
-const name = prompt("Enter your character's name:");
-if(!name || !name.trim()) return;
-
-const personality = prompt("Describe your character's personality:");
-if(!personality || !personality.trim()) return;
-
-characters.push({
-name: name.trim(),
-personality: personality.trim()
-});
-
-alert("Your character " + name + " has been created!");
-}
-
 
 function showCharacters(){
-const name = prompt("Enter your character's name:");
-if(!name || !name.trim()) return;
+    const name = prompt("Enter your character's name:");
+    if(!name || !name.trim()) return;
 
-const personality = prompt("Describe your character's personality:");
-if(!personality || !personality.trim()) return;
+    const personality = prompt("Describe your character's personality:");
+    if(!personality || !personality.trim()) return;
 
+    const newCharacter = {
+        name: name.trim(),
+        personality: personality.trim()
+    };
 
+    characters.push(newCharacter);
+    activeCharacter = newCharacter;
 
-alert("Your character " + name + " has been created!");
-  
-activeCharacter = characters[characters.length - 1];
-characters.push({
-name: name.trim(),
-personality: personality.trim()
-});
-activeCharacter = characters[characters.length - 1];
-alert("Your character " + name + " has been created!");
-  }
+    alert("Your character " + name + " has been created!");
 }
-
 function showHistory(){
 alert("Chat history is coming soon!");
 }
