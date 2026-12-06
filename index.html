@@ -137,6 +137,16 @@ function showCharacters(){
         name: name.trim(),
         personality: personality.trim()
     };
+
+    characters.push(newCharacter);
+    activeCharacter = newCharacter;
+
+    localStorage.setItem("myntheraCharacters", JSON.stringify(characters));
+    localStorage.setItem("myntheraActiveCharacter", JSON.stringify(activeCharacter));
+
+    alert("Your character " + name + " has been created!");
+}
+
 function switchCharacter(){
     if(characters.length === 0){
         alert("You haven't created any characters yet!");
@@ -148,6 +158,7 @@ function switchCharacter(){
     ).join("\n");
 
     const choice = prompt("Choose your character:\n" + choices);
+    if(choice === null) return;
 
     const index = Number(choice) - 1;
 
@@ -158,13 +169,10 @@ function switchCharacter(){
 
     activeCharacter = characters[index];
 
-    localStorage.setItem(
-        "myntheraActiveCharacter",
-        JSON.stringify(activeCharacter)
-    );
+    localStorage.setItem("myntheraActiveCharacter", JSON.stringify(activeCharacter));
 
     alert("You are now chatting with " + activeCharacter.name + "!");
-}
+      }
     characters.push(newCharacter);
     activeCharacter = newCharacter;
 localStorage.setItem("myntheraCharacters", JSON.stringify(characters));
