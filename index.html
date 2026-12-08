@@ -172,13 +172,8 @@ function switchCharacter(){
     localStorage.setItem("myntheraActiveCharacter", JSON.stringify(activeCharacter));
 
     alert("You are now chatting with " + activeCharacter.name + "!");
-      }
-    characters.push(newCharacter);
-    activeCharacter = newCharacter;
-localStorage.setItem("myntheraCharacters", JSON.stringify(characters));
-localStorage.setItem("myntheraActiveCharacter", JSON.stringify(activeCharacter));
-    alert("Your character " + name + " has been created!");
-}
+  } 
+    
 function showHistory(){
 alert("Chat history is coming soon!");
 }
